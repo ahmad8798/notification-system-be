@@ -19,13 +19,15 @@ enum Priority {
 }
 
 model Notification {
-  id        String   @id @default(uuid())
-  userId    String
-  title     String
-  message   String
-  priority  Priority @default(LOW)
-  isRead    Boolean  @default(false)
-  createdAt DateTime @default(now())
+  id          String   @id @default(uuid())
+  userId      String
+  title       String
+  message     String
+  priority    Priority @default(LOW)
+  category    String?
+  aiRationale String?
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
 
   @@index([userId])
 }

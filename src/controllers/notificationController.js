@@ -1,5 +1,5 @@
 import prisma from '../prisma/client.js';
-import { determinePriority } from '../services/aiService.js';
+import { analyzeNotification } from '../services/aiService.js';
 import { getIO } from '../sockets/index.js';
 
 /**
@@ -16,8 +16,8 @@ async function createNotification(req, res, next) {
             throw err;
         }
 
-        // AI prioritization via Gemini 1.5 Flash
-        const priority = await determinePriority(title, message);
+        // AI analysis via Gemini Flash Lite — returns priority, category, and rationale
+        const { priority, category, rationale } = await analyzeNotification(title, message);
 
         // Save to Database
         const newNotification = await prisma.notification.create({
@@ -25,7 +25,9 @@ async function createNotification(req, res, next) {
                 userId,
                 title,
                 message,
-                priority
+                priority,
+                category,
+                aiRationale: rationale
             }
         });
 
@@ -80,7 +82,7 @@ async function updateNotificationStatus(req, res, next) {
 
         return res.status(200).json(updatedNotification);
     } catch (error) {
-        // usually Prisma throws an error if record not found
+        // Prisma throws P2025 if record not found
         if (error.code === 'P2025') {
             const err = new Error('Notification not found');
             err.statusCode = 404;
