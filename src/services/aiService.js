@@ -3,8 +3,7 @@ import { GoogleGenAI } from '@google/genai';
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 /**
- * Uses Gemini Flash Lite to classify notification priority, category, and
- * provide a brief AI rationale to explain its reasoning.
+
  *
  * @param {string} title
  * @param {string} message
